@@ -1,12 +1,12 @@
 import axios from "axios";
 
-const api = axios.create({
+/*const api = axios.create({
   baseURL: "http://localhost:8081",
 });
 
-/*const api = axios.create({
+const api = axios.create({
   baseURL: "https://urbanleather-production.up.railway.app",
-});*/
+});
 
 // =========================
 // INTERCEPTOR REQUEST JWT
@@ -46,9 +46,9 @@ api.interceptors.response.use(
   }
 );
 
-export default api;
+export default api;*/
 
-/*import axios from "axios";
+import axios from "axios";
 
 const api = axios.create({
   baseURL: "https://urbanleather-production.up.railway.app",

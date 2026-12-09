@@ -51,8 +51,8 @@ public class FileController {
             // ==========================================
             // FORZAR HTTPS EN LA URL
             // ==========================================
-            //String url = "https://urbanleather-production.up.railway.app/files/" + fileName;
-            String url = "http://localhost:8081/files/" + fileName;
+            String url = "https://urbanleather-production.up.railway.app/files/" + fileName;
+            // String url = "http://localhost:8081/files/" + fileName;
 
             System.out.println("URL generada: " + url);
 
