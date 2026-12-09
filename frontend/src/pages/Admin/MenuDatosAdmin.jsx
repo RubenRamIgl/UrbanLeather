@@ -110,18 +110,18 @@ function MenuDatosAdmin() {
   };
 
   const resetVistas = () => {
-    setShowProducto(false);
-    setShowBuscarProducto(false);
-    setShowModificarProducto(false);
-    setShowBuscarUsuario(false);
-    setShowGestionStock(false);
-    setShowComprasUsuario(false);
-    setShowDescatalogarProducto(false);
-    setShowFavoritos(false);
-    setProductoDescatalogar(null);
-    setSearchDescatalogar("");
-    setModoUsuario(null);
-    setComprasUsuario([]);
+      setShowProducto(false);
+      setShowBuscarProducto(false);
+      setShowModificarProducto(false);
+      setShowBuscarUsuario(false);
+      setShowGestionStock(false);
+      setShowComprasUsuario(false);
+      setShowDescatalogarProducto(false);
+      setShowFavoritos(false);
+      setProductoDescatalogar(null);
+      setSearchDescatalogar("");
+      setModoUsuario(null);
+      setComprasUsuario([]);
   };
 
   // =========================
