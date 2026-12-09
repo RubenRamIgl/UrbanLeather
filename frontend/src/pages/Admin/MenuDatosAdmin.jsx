@@ -109,20 +109,58 @@ function MenuDatosAdmin() {
     }, 4000);
   };
 
-  const resetVistas = () => {
-      setShowProducto(false);
-      setShowBuscarProducto(false);
-      setShowModificarProducto(false);
-      setShowBuscarUsuario(false);
-      setShowGestionStock(false);
-      setShowComprasUsuario(false);
-      setShowDescatalogarProducto(false);
-      setShowFavoritos(false);
-      setProductoDescatalogar(null);
-      setSearchDescatalogar("");
-      setModoUsuario(null);
-      setComprasUsuario([]);
-  };
+
+const resetVistas = () => {
+
+    // USUARIOS
+    setShowBuscarUsuario(false);
+    setModoUsuario(null);
+    setDireccion(null);
+
+    // PRODUCTOS
+    setShowProducto(false);
+    setShowBuscarProducto(false);
+    setShowModificarProducto(false);
+
+    // DESCATALOGAR
+    setShowDescatalogarProducto(false);
+    setProductoDescatalogar(null);
+    setSearchDescatalogar("");
+
+    // REACTIVAR
+    setShowReactivarProducto(false);
+    setProductoReactivar(null);
+    setSearchReactivar("");
+
+    // ELIMINAR DEFINITIVAMENTE
+    setShowEliminarDefinitivo(false);
+    setProductoEliminarDefinitivo(null);
+    setSearchEliminarDefinitivo("");
+    setShowConfirmarEliminar(false);
+
+    // STOCK
+    setShowGestionStock(false);
+    setProductoStock(null);
+    setTallasStock([]);
+    setSearchStockProducto("");
+
+    // COMPRAS
+    setShowComprasUsuario(false);
+    setComprasUsuario([]);
+    setSearchUsername("");
+
+    // FAVORITOS
+    setShowFavoritos(false);
+    setFavoritos([]);
+    setSearchUsernameFavoritos("");
+
+    // LIMPIAR BÚSQUEDAS DE PRODUCTOS
+    setProductoEncontrado(null);
+    setProductoEditando(null);
+    setSearchProducto("");
+
+};
+
 
   // =========================
   // CHANGE PRODUCTO
