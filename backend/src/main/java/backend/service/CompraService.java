@@ -3,6 +3,7 @@ package backend.service;
 import backend.DTO.CompraRegisterDTO;
 import backend.DTO.CompraResponseDTO;
 import backend.DTO.DetalleCompraResponseDTO;
+import backend.error.excepciones.AccesoDenegadoException;
 import backend.error.excepciones.NoEncontradoException;
 import backend.error.excepciones.PeticionIncorrectaException;
 import backend.model.*;
@@ -11,6 +12,7 @@ import backend.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -34,6 +36,9 @@ public class CompraService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private TallaRepository tallaRepository;
 
     /**
      * Registra una compra en el sistema (modo administrador o sistema interno).
@@ -138,7 +143,7 @@ public class CompraService {
                 .orElseThrow(() -> new NoEncontradoException("No existe la compra"));
 
         if (!compra.getUsuario().getUsername().equals(usernameActual)) {
-            throw new AccessDeniedException("Solo puedes eliminar tus propias compras");
+            throw new AccesoDenegadoException("Solo puedes eliminar tus propias compras");
         }
 
         compraRepository.delete(compra);
@@ -157,12 +162,15 @@ public class CompraService {
     }
 
     // En CompraService.java - REEMPLAZAR el método checkout()
+
+    @Transactional
     public CompraResponseDTO checkout(String username) {
 
         Carrito carrito = carritoRepository.findByUsuarioUsername(username)
                 .orElseThrow(() -> new NoEncontradoException("Carrito no encontrado"));
 
-        List<CarritoItem> items = carritoItemRepository.findByCarritoId(carrito.getId());
+        List<CarritoItem> items =
+                carritoItemRepository.findByCarritoId(carrito.getId());
 
         if (items.isEmpty()) {
             throw new PeticionIncorrectaException("El carrito está vacío");
@@ -179,43 +187,81 @@ public class CompraService {
         List<DetalleCompraResponseDTO> detallesDTO = new ArrayList<>();
 
         for (CarritoItem item : items) {
+
+            // Obtener y bloquear la talla correspondiente
+            Talla talla = tallaRepository.findByIdWithLock(item.getTalla().getId())
+                    .orElseThrow(() ->
+                            new NoEncontradoException("La talla no existe"));
+
+            int cantidad = item.getCantidad();
+
+            if (cantidad <= 0) {
+                throw new PeticionIncorrectaException(
+                        "La cantidad del producto no es válida");
+            }
+
+            // Comprobar que la talla pertenece al producto del carrito
+            if (!talla.getProducto().getId().equals(item.getProducto().getId())) {
+                throw new PeticionIncorrectaException(
+                        "La talla no corresponde al producto");
+            }
+
+            // Comprobar stock disponible
+            if (talla.getStock() < cantidad) {
+                throw new PeticionIncorrectaException(
+                        "Stock insuficiente para "
+                                + item.getProducto().getNombre()
+                                + ", talla "
+                                + talla.getNombre().name()
+                                + ". Stock disponible: "
+                                + talla.getStock());
+            }
+
+            // Descontar el stock
+            talla.setStock(talla.getStock() - cantidad);
+
+            // Calcular precio
             BigDecimal precio = item.getProducto().getPrecio();
-            BigDecimal cantidad = BigDecimal.valueOf(item.getCantidad());
-            BigDecimal subtotal = precio.multiply(cantidad);
+            BigDecimal cantidadDecimal = BigDecimal.valueOf(cantidad);
+            BigDecimal subtotal = precio.multiply(cantidadDecimal);
+
             total = total.add(subtotal);
 
-            // Crear entidad DetalleCompra
+            // Crear detalle de compra
             DetalleCompra detalle = new DetalleCompra(
                     compra,
                     item.getProducto(),
-                    item.getTalla(),
-                    item.getCantidad(),
+                    talla,
+                    cantidad,
                     precio,
                     item.getProducto().getNombre()
             );
+
             detalles.add(detalle);
 
-            // Crear DTO para respuesta
-            DetalleCompraResponseDTO detalleDTO = new DetalleCompraResponseDTO(
-                    item.getProducto().getNombre(),
-                    item.getTalla().getNombre().name(),
-                    item.getCantidad(),
-                    precio.doubleValue(),
-                    subtotal.doubleValue()
-            );
+            // Crear DTO de respuesta
+            DetalleCompraResponseDTO detalleDTO =
+                    new DetalleCompraResponseDTO(
+                            item.getProducto().getNombre(),
+                            talla.getNombre().name(),
+                            cantidad,
+                            precio.doubleValue(),
+                            subtotal.doubleValue()
+                    );
+
             detallesDTO.add(detalleDTO);
         }
 
         compra.setTotal(total);
         compra.setDetalles(detalles);
 
-        // Guardar compra
+        // Guardar compra y sus detalles
         compraRepository.save(compra);
 
         // Vaciar carrito
         carritoItemRepository.deleteAll(items);
 
-        // Retornar respuesta
+        // Devolver respuesta
         return new CompraResponseDTO(
                 compra.getId(),
                 compra.getFecha(),
@@ -224,4 +270,5 @@ public class CompraService {
                 detallesDTO
         );
     }
+
 }

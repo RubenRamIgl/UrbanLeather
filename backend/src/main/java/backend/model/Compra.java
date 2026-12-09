@@ -1,3 +1,4 @@
+
 package backend.model;
 
 import jakarta.persistence.*;
@@ -24,27 +25,43 @@ public class Compra {
     @Column(nullable = false)
     private EstadoCompra estado = EstadoCompra.PENDIENTE;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal total;
 
-    @OneToMany(mappedBy = "compra", cascade = CascadeType.ALL, orphanRemoval = true)
+    // Importe acumulado de todas las devoluciones
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalDevuelto = BigDecimal.ZERO;
+
+    @OneToMany(
+            mappedBy = "compra",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<DetalleCompra> detalles;
 
     public enum EstadoCompra {
         PENDIENTE,
         PAGADO,
         ENVIADO,
-        CANCELADO
+        CANCELADO,
+        DEVOLUCION_PARCIAL,
+        DEVOLUCION_TOTAL
     }
 
-    public Compra() {}
+    public Compra() {
+    }
 
-    public Compra(Usuario usuario, LocalDateTime fecha,
-                  EstadoCompra estado, BigDecimal total) {
+    public Compra(
+            Usuario usuario,
+            LocalDateTime fecha,
+            EstadoCompra estado,
+            BigDecimal total) {
+
         this.usuario = usuario;
         this.fecha = fecha;
         this.estado = estado;
         this.total = total;
+        this.totalDevuelto = BigDecimal.ZERO;
     }
 
     public Long getId() {
@@ -85,6 +102,25 @@ public class Compra {
 
     public void setTotal(BigDecimal total) {
         this.total = total;
+    }
+
+    public BigDecimal getTotalDevuelto() {
+        return totalDevuelto;
+    }
+
+    public void setTotalDevuelto(BigDecimal totalDevuelto) {
+        this.totalDevuelto = totalDevuelto;
+    }
+
+    // Total original menos el importe devuelto
+    public BigDecimal getTotalNeto() {
+        if (total == null) {
+            return BigDecimal.ZERO;
+        }
+
+        return total.subtract(
+                totalDevuelto != null ? totalDevuelto : BigDecimal.ZERO
+        );
     }
 
     public List<DetalleCompra> getDetalles() {

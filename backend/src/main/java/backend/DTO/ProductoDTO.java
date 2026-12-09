@@ -17,6 +17,8 @@ public class ProductoDTO {
 
     private List<TallaDTO> tallas;
 
+    private boolean activo;
+
     public ProductoDTO(Long id, String nombre, String descripcion, BigDecimal precio,
                        String color, String imagen_url, String categoriaNombre) {
         this.id = id;
@@ -98,5 +100,11 @@ public class ProductoDTO {
 
     public void setTallas(List<TallaDTO> tallas) {
         this.tallas = tallas;
+    }
+
+    public boolean isActivo() { return activo;
+    }
+
+    public void setActivo(boolean activo) { this.activo = activo;
     }
 }

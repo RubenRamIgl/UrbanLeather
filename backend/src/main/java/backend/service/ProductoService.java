@@ -8,11 +8,10 @@ import backend.error.excepciones.PeticionIncorrectaException;
 import backend.model.Categoria;
 import backend.model.Producto;
 import backend.model.Talla;
-import backend.repository.CategoriaRepository;
-import backend.repository.ProductoRepository;
-import backend.repository.TallaRepository;
+import backend.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -32,6 +31,12 @@ public class ProductoService {
 
     @Autowired
     private TallaRepository tallaRepository;
+
+    @Autowired
+    private DetalleCompraRepository detalleCompraRepository;
+
+    @Autowired
+    private FavoritoRepository favoritoRepository;
 
     /**
      * Registra un nuevo producto en el sistema junto con sus tallas.
@@ -101,6 +106,40 @@ public class ProductoService {
      */
     public List<ProductoDTO> listarProductos() {
 
+        return productoRepository.findByActivoTrue().stream()
+                .map(p -> {
+
+                    ProductoDTO dto = new ProductoDTO(
+                            p.getId(),
+                            p.getNombre(),
+                            p.getDescripcion(),
+                            p.getPrecio(),
+                            p.getColor(),
+                            p.getImagenUrl(),
+                            p.getCategoria().getNombre()
+                    );
+
+                    dto.setActivo(p.isActivo());
+
+                    List<TallaDTO> tallas = tallaRepository
+                            .findByProductoId(p.getId())
+                            .stream()
+                            .map(t -> new TallaDTO(
+                                    t.getId(),
+                                    t.getNombre().name(),
+                                    t.getStock()
+                            ))
+                            .toList();
+
+                    dto.setTallas(tallas);
+
+                    return dto;
+                })
+                .toList();
+    }
+
+    public List<ProductoDTO> listarTodosProductos() {
+
         return productoRepository.findAll().stream()
                 .map(p -> {
 
@@ -113,6 +152,8 @@ public class ProductoService {
                             p.getImagenUrl(),
                             p.getCategoria().getNombre()
                     );
+
+                    dto.setActivo(p.isActivo());
 
                     List<TallaDTO> tallas = tallaRepository
                             .findByProductoId(p.getId())
@@ -193,15 +234,27 @@ public class ProductoService {
      * @return true si se eliminó correctamente
      * @throws NoEncontradoException si el producto no existe
      */
+    @Transactional
     public boolean eliminarProducto(Long id) {
 
         Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new NoEncontradoException("Producto no encontrado"));
+                .orElseThrow(() ->
+                        new NoEncontradoException("Producto no encontrado"));
 
-        productoRepository.delete(producto);
+        if (!producto.isActivo()) {
+            throw new PeticionIncorrectaException(
+                    "Este producto ya está eliminado"
+            );
+        }
+
+        // Eliminación lógica: no se borra ningún registro
+        producto.setActivo(false);
+
+        productoRepository.save(producto);
 
         return true;
     }
+
 
     /**
      * Obtiene un producto por su ID junto con sus tallas asociadas.
@@ -225,6 +278,8 @@ public class ProductoService {
                 p.getCategoria().getNombre()
         );
 
+        dto.setActivo(p.isActivo());
+
         List<TallaDTO> tallas = tallaRepository
                 .findByProductoId(p.getId())
                 .stream()
@@ -239,4 +294,78 @@ public class ProductoService {
 
         return dto;
     }
+
+    @Transactional
+    public boolean eliminarProductoDefinitivamente(Long id) {
+
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoEncontradoException("Producto no encontrado"));
+
+        // 1. Eliminar favoritos de todos los usuarios
+        favoritoRepository.deleteByProductoId(id);
+
+        // 2. Eliminar detalles de compra
+        detalleCompraRepository.deleteByProductoId(id);
+
+        // 3. Eliminar producto y sus tallas
+        productoRepository.delete(producto);
+
+        return true;
+    }
+
+    public List<ProductoDTO> listarProductosDescatalogados() {
+
+        return productoRepository.findByActivoFalse().stream()
+                .map(p -> {
+
+                    ProductoDTO dto = new ProductoDTO(
+                            p.getId(),
+                            p.getNombre(),
+                            p.getDescripcion(),
+                            p.getPrecio(),
+                            p.getColor(),
+                            p.getImagenUrl(),
+                            p.getCategoria().getNombre()
+                    );
+
+                    dto.setActivo(p.isActivo());
+
+                    List<TallaDTO> tallas = tallaRepository
+                            .findByProductoId(p.getId())
+                            .stream()
+                            .map(t -> new TallaDTO(
+                                    t.getId(),
+                                    t.getNombre().name(),
+                                    t.getStock()
+                            ))
+                            .toList();
+
+                    dto.setTallas(tallas);
+
+                    return dto;
+                })
+                .toList();
+    }
+
+    @Transactional
+    public boolean restaurarProducto(Long id) {
+
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() ->
+                        new NoEncontradoException("Producto no encontrado"));
+
+        if (producto.isActivo()) {
+            throw new PeticionIncorrectaException(
+                    "El producto ya está activo"
+            );
+        }
+
+        producto.setActivo(true);
+
+        productoRepository.save(producto);
+
+        return true;
+    }
+
 }

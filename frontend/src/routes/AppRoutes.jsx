@@ -15,6 +15,20 @@ import MenuDatosAdmin from "../pages/Admin/MenuDatosAdmin";
 import Producto from "../pages/Producto/Producto";
 import Carrito from "../pages/Carrito/Carrito";
 
+
+import {
+  SobreNosotros,
+  PreguntasFrecuentes,
+  Envios,
+  Devoluciones,
+  Contacto,
+  GuiaTallas,
+  PoliticaPrivacidad,
+  AvisoLegal,
+  TerminosCondiciones
+} from "../pages/FooterPages/FooterPages";
+
+
 function AppRoutes() {
   return (
     <Routes>
@@ -34,6 +48,18 @@ function AppRoutes() {
 
       <Route path="/producto/:id" element={<Producto />} />
       <Route path="/carrito" element={<Carrito />} />
+
+
+      {/* PÁGINAS DEL FOOTER */}
+      <Route path="/sobre-nosotros" element={<SobreNosotros />} />
+      <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
+      <Route path="/envios" element={<Envios />} />
+      <Route path="/devoluciones" element={<Devoluciones />} />
+      <Route path="/contacto" element={<Contacto />} />
+      <Route path="/guia-tallas" element={<GuiaTallas />} />
+      <Route path="/politica-privacidad" element={<PoliticaPrivacidad />} />
+      <Route path="/aviso-legal" element={<AvisoLegal />} />
+      <Route path="/terminos-condiciones" element={<TerminosCondiciones />} />
 
     </Routes>
   );

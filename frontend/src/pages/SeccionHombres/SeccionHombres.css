@@ -1,3 +1,4 @@
+
 .seccion-hombres {
     width: 100%;
 }
@@ -29,7 +30,8 @@
     flex-grow: 1;
 }
 
-.sort, .filter {
+.sort,
+.filter {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -50,39 +52,65 @@
     font-weight: bold;
 }
 
-/* CONTENEDOR */
+/* CONTENEDOR PRODUCTOS */
 .chaquetas-container {
     display: flex;
     gap: 60px;
     padding: 20px;
     overflow-x: auto;
+    flex-wrap: nowrap;
 }
 
-/* CARD */
+/* TARJETAS */
 .chaqueta {
     width: 200px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
 .chaqueta-img {
+    display: block;
     width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
     border-radius: 10px;
+    margin: 0 auto;
 }
 
+/* INFORMACIÓN */
 .chaqueta-info {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
     margin-top: 10px;
+    gap: 8px;
 }
 
 .chaqueta-name {
     font-weight: bold;
+    font-family: 'Montserrat';
+    font-size: 15px;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+}
+
+.chaqueta-price-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
 }
 
 .chaqueta-price {
-    margin-right: 10px;
+    font-family: 'Montserrat';
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
 }
 
 .chaqueta-heart {
@@ -95,24 +123,17 @@
     transform: scale(0.95);
 }
 
-/* =========================
-   FILTRO INPUT
-========================= */
-
+/* FILTRO INPUT */
 .filter-box {
     position: absolute;
-    top: 60px; /* debajo del header */
+    top: 60px;
     left: 50%;
     transform: translateX(-50%);
-
     background: white;
     padding: 10px 12px;
     border-radius: 10px;
-
     box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.12);
-
     z-index: 1000;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -121,15 +142,11 @@
 .filter-input {
     width: 280px;
     padding: 10px 14px;
-
     border: 1px solid #ddd;
     border-radius: 8px;
-
     font-size: 14px;
     font-family: 'Montserrat';
-
     outline: none;
-
     transition: all 0.2s ease;
 }
 
@@ -138,7 +155,6 @@
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
 }
 
-/* efecto suave al aparecer */
 .filter-box {
     animation: fadeIn 0.2s ease-in-out;
 }
@@ -152,4 +168,56 @@
         opacity: 1;
         transform: translateX(-50%) translateY(0);
     }
+}
+
+/* FILTROS POR TIPO */
+.filtros-tipo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+}
+
+.filtro-etiqueta {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding: 9px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.filtro-etiqueta:hover {
+    background-color: #222;
+    color: white;
+    border-color: #222;
+}
+
+.filtro-etiqueta.activo {
+    background-color: #222;
+    color: white;
+    border-color: #222;
+}
+
+/* CORAZÓN DE FAVORITOS */
+.heart-icon {
+    display: inline-block;
+    font-size: 27px;
+    color: black;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.heart-icon:hover {
+    transform: scale(1.2);
+}
+
+.heart-icon.favorito-activo {
+    color: #ff69b4;
 }

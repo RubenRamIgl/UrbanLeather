@@ -1,28 +1,30 @@
+
 import instagram from "../../assets/images/instagram.svg";
 import twitter from "../../assets/images/twitter.svg";
 import facebook from "../../assets/images/facebook.svg";
 import youtube from "../../assets/images/youtube.svg";
 import pinterest from "../../assets/images/pinterest.svg";
 import tiktok from "../../assets/images/tiktok.svg";
-import "./Footer.css"; // Importamos el CSS (si ya tienes uno, usa ese)
+import "./Footer.css";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
     <footer className="footer">
       {/* COLUMNAS */}
       <div className="footer-columna">
-        <p>Sobre nosotros</p>
-        <p>Contactos</p>
+        <Link to="/sobre-nosotros">Sobre nosotros</Link>
+        <Link to="/contacto">Contactos</Link>
       </div>
 
       <div className="footer-columna">
-        <p>Preguntas frecuentes</p>
-        <p>Política de envíos</p>
+        <Link to="/preguntas-frecuentes">Preguntas frecuentes</Link>
+        <Link to="/envios">Política de envíos</Link>
       </div>
 
       <div className="footer-columna">
-        <p>Información legal</p>
-        <p>Suscripciones</p>
+        <Link to="/aviso-legal">Información legal</Link>
+        <Link to="/terminos-condiciones">Suscripciones</Link>
       </div>
 
       {/* ICONOS */}

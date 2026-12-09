@@ -3,6 +3,7 @@ package backend.service;
 import backend.DTO.UsuarioPerfilDTO;
 import backend.DTO.UsuarioRegisterDTO;
 import backend.DTO.UsuarioUpdateDTO;
+import backend.error.excepciones.AccesoDenegadoException;
 import backend.error.excepciones.DuplicadoException;
 import backend.error.excepciones.NoEncontradoException;
 import backend.error.excepciones.PeticionIncorrectaException;
@@ -10,12 +11,7 @@ import backend.model.Usuario;
 import backend.model.Usuario.Roles;
 import backend.model.Direccion;
 import backend.model.Compra;
-import backend.repository.UsuarioRepository;
-import backend.repository.DireccionRepository;
-import backend.repository.CompraRepository;
-import backend.repository.DetalleCompraRepository;
-import backend.repository.CarritoRepository;
-import backend.repository.CarritoItemRepository;
+import backend.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -51,6 +47,9 @@ public class UsuarioService implements UserDetailsService {
 
     @Autowired
     private CarritoItemRepository carritoItemRepository;
+
+    @Autowired
+    private FavoritoRepository favoritoRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -213,6 +212,9 @@ public class UsuarioService implements UserDetailsService {
             logger.warn("No se encontró dirección o ya estaba eliminada: {}", e.getMessage());
         }
 
+        // Eliminar favoritos del usuario
+        favoritoRepository.deleteByUsuarioId(usuarioId);
+
         // 6. FINALMENTE: Eliminar el usuario (Usuario)
         logger.info("6. Eliminando usuario con ID: {}", usuarioId);
         usuarioRepository.delete(usuario);
@@ -232,7 +234,7 @@ public class UsuarioService implements UserDetailsService {
     public boolean borrarMiCuenta(String authUser, String username) {
 
         if (!authUser.equals(username)) {
-            throw new RuntimeException("No puedes borrar otra cuenta");
+            throw new AccesoDenegadoException("No puedes borrar otra cuenta");
         }
 
         return borrarUsuario(username);
@@ -249,7 +251,7 @@ public class UsuarioService implements UserDetailsService {
     public UsuarioUpdateDTO actualizarMiPerfil(String authUser, UsuarioUpdateDTO dto) {
 
         if (!authUser.equals(dto.getUsername())) {
-            throw new RuntimeException("No puedes modificar otro usuario");
+            throw new AccesoDenegadoException("No puedes modificar otro usuario");
         }
 
         return actualizarUsuario(dto);

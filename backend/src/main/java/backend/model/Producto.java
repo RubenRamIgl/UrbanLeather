@@ -34,6 +34,9 @@ public class Producto {
     @OneToMany(mappedBy = "producto", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Talla> tallas;
 
+    @Column(nullable = false)
+    private boolean activo = true;
+
     public Producto() {}
 
     public Producto(String nombre, String descripcion, BigDecimal precio,
@@ -108,5 +111,13 @@ public class Producto {
 
     public void setTallas(List<Talla> tallas) {
         this.tallas = tallas;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 }

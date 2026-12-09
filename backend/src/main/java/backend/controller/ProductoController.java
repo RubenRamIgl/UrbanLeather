@@ -39,6 +39,14 @@ public class ProductoController {
         return ResponseEntity.ok("Producto actualizado correctamente");
     }
 
+    @PutMapping("/productoRestaurar/{id}")
+    public ResponseEntity<String> restaurarProducto(@PathVariable Long id) {
+
+        productoService.restaurarProducto(id);
+
+        return ResponseEntity.ok("Producto restaurado correctamente");
+    }
+
 
     @DeleteMapping("/productoDelete/{id}")
     public ResponseEntity<String> eliminarProducto(@PathVariable Long id) {
@@ -50,5 +58,24 @@ public class ProductoController {
     @GetMapping("/productos/{id}")
     public ResponseEntity<ProductoDTO> obtenerProductoPorId(@PathVariable Long id) {
         return ResponseEntity.ok(productoService.obtenerProductoPorId(id));
+    }
+
+    @GetMapping("/productos/todos")
+    public ResponseEntity<List<ProductoDTO>> listarTodosProductos() {
+
+        return ResponseEntity.ok(
+                productoService.listarTodosProductos()
+        );
+    }
+
+    @DeleteMapping("/productoDeleteDefinitivo/{id}")
+    public ResponseEntity<String> eliminarProductoDefinitivamente(
+            @PathVariable Long id) {
+
+        productoService.eliminarProductoDefinitivamente(id);
+
+        return ResponseEntity.ok(
+                "Producto y sus detalles de compra eliminados definitivamente"
+        );
     }
 }

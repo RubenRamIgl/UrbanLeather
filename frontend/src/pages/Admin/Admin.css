@@ -187,8 +187,13 @@
 }
 
 .producto-encontrado img {
-    max-width: 200px;
+    display: block;
+    width: 200px;
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
     border-radius: 8px;
+    margin: 15px auto;
 }
 
 /* Stock items */
@@ -379,4 +384,103 @@ body.dark-mode .formDireccion button.secondary:hover {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+}
+
+.stock-item input[type="number"]::-webkit-inner-spin-button,
+.stock-item input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stock-item input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* FAVORITOS */
+
+.favoritos-admin {
+    max-width: 900px;
+}
+
+.favoritos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.favorito-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 12px;
+    background-color: #fafafa;
+}
+
+.favorito-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    margin: 0 auto;
+    background-color: white;
+}
+
+.favorito-card h4 {
+    margin-bottom: 8px;
+}
+
+.favorito-card p {
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+body.dark-mode .favorito-card {
+    background-color: #333;
+    border-color: #444;
+}
+
+.eliminar-definitivo-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    font-family: 'Montserrat', sans-serif;
+    color: inherit;
+}
+
+.eliminar-definitivo-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.eliminar-definitivo-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+body.dark-mode .eliminar-definitivo-card {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+.aviso-eliminacion {
+    background-color: #fff3f3;
+    border-left: 4px solid #dc3545;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+body.dark-mode .aviso-eliminacion {
+    background-color: #422b2b;
+    color: #f0dada;
 }

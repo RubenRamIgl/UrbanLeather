@@ -97,6 +97,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/productoRegister").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/productoUpdate/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/productoDelete/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/productos/todos").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/productoDeleteDefinitivo/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/productoRestaurar/**").hasRole("ADMIN")
 
 
                         // CATEGORÍAS
@@ -143,6 +146,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/detalleCompra/add").authenticated()
                         .requestMatchers(HttpMethod.GET, "/detalleCompra/**").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/detalleCompra/**").hasRole("ADMIN")
+
+                        // FAVORITOS
+                        .requestMatchers(HttpMethod.GET, "/favoritos/admin/**").hasRole("ADMIN")
+
+                        .requestMatchers("/favoritos/**").authenticated()
 
 
                         // RESTO

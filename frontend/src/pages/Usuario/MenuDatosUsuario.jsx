@@ -1,3 +1,4 @@
+
 import "./Usuario.css";
 import userIcon from "../../assets/images/UserElipse.svg";
 import { useState } from "react";
@@ -9,7 +10,7 @@ function MenuDatosUsuario() {
   const navigate = useNavigate();
 
   const [modo, setModo] = useState(null);
-  // null | "add" | "edit" | "user" | "compras"
+  // null | "add" | "edit" | "user" | "compras" | "favoritos"
 
   const [datosUsuario, setDatosUsuario] = useState({
     nombre: "",
@@ -28,6 +29,12 @@ function MenuDatosUsuario() {
 
   // Estado para compras
   const [comprasUsuario, setComprasUsuario] = useState([]);
+
+  // =========================
+  // FAVORITOS
+  // =========================
+  const [favoritos, setFavoritos] = useState([]);
+  const [cargandoFavoritos, setCargandoFavoritos] = useState(false);
 
   // =========================
   // SISTEMA DE NOTIFICACIONES
@@ -105,6 +112,38 @@ function MenuDatosUsuario() {
     }
   };
 
+  // =========================
+  // VER MIS FAVORITOS
+  // =========================
+  const handleVerFavoritos = async () => {
+    try {
+      setCargandoFavoritos(true);
+      setModo("favoritos");
+
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        mostrarMensaje("No estás autenticado. Inicia sesión.", "error");
+        return;
+      }
+
+      const res = await api.get("/favoritos", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      setFavoritos(Array.isArray(res.data) ? res.data : []);
+
+    } catch (error) {
+      console.error("Error al obtener favoritos:", error);
+      mostrarMensaje("Error al cargar tus favoritos", "error");
+      setFavoritos([]);
+    } finally {
+      setCargandoFavoritos(false);
+    }
+  };
+
   // Función para agrupar compras por ID
   const agruparComprasPorId = (detalles) => {
     const comprasMap = new Map();
@@ -127,7 +166,7 @@ function MenuDatosUsuario() {
   };
 
   // =========================
-  //AÑADIR DIRECCIÓN
+  // AÑADIR DIRECCIÓN
   // =========================
   const handleAddDireccion = async () => {
     try {
@@ -306,7 +345,7 @@ function MenuDatosUsuario() {
   };
 
   // =========================
-  // ELIMINAR MI USUARIO - NUEVA FUNCIÓN
+  // ELIMINAR MI USUARIO
   // =========================
   const handleEliminarMiUsuario = () => {
     mostrarConfirmacion(
@@ -507,7 +546,11 @@ function MenuDatosUsuario() {
           Ver mis compras
         </p>
 
-        {/* ELIMINAR MI USUARIO - AHORA FUNCIONAL */}
+        <p onClick={handleVerFavoritos}>
+          Mis favoritos
+        </p>
+
+        {/* ELIMINAR MI USUARIO */}
         <p onClick={handleEliminarMiUsuario} className="eliminar-cuenta">
           Eliminar mi usuario
         </p>
@@ -551,7 +594,9 @@ function MenuDatosUsuario() {
         </form>
       )}
 
+      {/* ========================= */}
       {/* VER MIS COMPRAS */}
+      {/* ========================= */}
       {modo === "compras" && (
         <div className="formDireccion">
           <h3 className="compras-titulo">Mis compras</h3>
@@ -563,31 +608,43 @@ function MenuDatosUsuario() {
                   <div className="compra-header">
                     <p><strong>Pedido #:</strong> {compra.id}</p>
                     <p><strong>Fecha:</strong> {new Date(compra.fecha).toLocaleString()}</p>
-                    <p><strong>Estado:</strong>
+                    <p>
+                      <strong>Estado:</strong>
                       <span className={compra.estado === "PAGADO" ? "estado-pagado" : "estado-pendiente"}>
                         {" "}{compra.estado}
                       </span>
                     </p>
-                    <p><strong>Total:</strong> ${compra.total?.toFixed(2) || compra.total} €</p>
+                    <p><strong>Total:</strong> {compra.total?.toFixed(2) || compra.total} €</p>
                   </div>
 
                   <h4 className="productos-subtitulo">Productos:</h4>
+
                   {compra.detalles.map((detalle, idx) => (
                     <div key={idx} className="producto-item">
                       <p className="producto-nombre">{detalle.nombreProducto}</p>
                       <p className="producto-detalles">
-                        Talla: {detalle.talla} | Cantidad: {detalle.cantidad} | Precio: ${detalle.precioUnitario?.toFixed(2)} €
+                        Talla: {detalle.talla} | Cantidad: {detalle.cantidad} | Precio: {detalle.precioUnitario?.toFixed(2)} €
                       </p>
                     </div>
                   ))}
+
                   <hr className="separador" />
                 </div>
               ))}
 
               <div className="compras-resumen">
-                <p><strong>Total gastado:</strong> ${comprasUsuario.reduce((sum, d) => sum + (d.precioUnitario * d.cantidad), 0).toFixed(2)} €</p>
-                <p><strong>Total de productos:</strong> {comprasUsuario.reduce((sum, d) => sum + d.cantidad, 0)} unidades</p>
-                <p><strong>Número de pedidos:</strong> {new Set(comprasUsuario.map(d => d.compraId)).size}</p>
+                <p>
+                  <strong>Total gastado:</strong>{" "}
+                  {comprasUsuario.reduce((sum, d) => sum + (d.precioUnitario * d.cantidad), 0).toFixed(2)} €
+                </p>
+                <p>
+                  <strong>Total de productos:</strong>{" "}
+                  {comprasUsuario.reduce((sum, d) => sum + d.cantidad, 0)} unidades
+                </p>
+                <p>
+                  <strong>Número de pedidos:</strong>{" "}
+                  {new Set(comprasUsuario.map(d => d.compraId)).size}
+                </p>
               </div>
             </div>
           ) : (
@@ -599,6 +656,54 @@ function MenuDatosUsuario() {
           </button>
         </div>
       )}
+
+      {/* ========================= */}
+      {/* VER MIS FAVORITOS */}
+      {/* ========================= */}
+      {modo === "favoritos" && (
+        <div className="formDireccion favoritos-usuario">
+          <h3 className="compras-titulo">Mis favoritos</h3>
+
+          {cargandoFavoritos ? (
+            <p>Cargando favoritos...</p>
+          ) : favoritos.length === 0 ? (
+            <p className="no-compras">
+              No tienes productos favoritos.
+            </p>
+          ) : (
+            <div className="favoritos-grid">
+              {favoritos.map((favorito) => (
+                <div className="favorito-card" key={favorito.id}>
+                  <img
+                    src={favorito.imagenUrl}
+                    alt={favorito.nombre}
+                  />
+
+                  <h4>{favorito.nombre}</h4>
+
+                  <p>{favorito.descripcion}</p>
+
+                  <p>
+                    <strong>Precio:</strong> {favorito.precio} €
+                  </p>
+
+                  <p>
+                    <strong>Color:</strong> {favorito.color}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <button
+            onClick={() => setModo(null)}
+            className="cerrarSesion"
+          >
+            Cerrar
+          </button>
+        </div>
+      )}
+
     </div>
   );
 }

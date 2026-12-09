@@ -31,4 +31,8 @@ public interface DetalleCompraRepository extends JpaRepository<DetalleCompra, Lo
 
     @Query("SELECT dc FROM DetalleCompra dc WHERE dc.compra.usuario.id = :usuarioId")
     List<DetalleCompra> findByUsuarioId(@Param("usuarioId") Long usuarioId);
+
+    @Modifying
+    @Query("DELETE FROM DetalleCompra dc WHERE dc.producto.id = :productoId")
+    int deleteByProductoId(@Param("productoId") Long productoId);
 }

@@ -1,3 +1,4 @@
+
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -12,9 +13,12 @@ import "./Header.css";
 import ThemeToggle from "./ThemeToggle";
 
 function Header() {
+
   const location = useLocation();
   const navigate = useNavigate();
+
   const [showFilter, setShowFilter] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
 
   const token = localStorage.getItem("token");
   const isLogged = !!token;
@@ -52,6 +56,11 @@ function Header() {
         : location.pathname;
 
     navigate(`${path}?filter=${value}`);
+  };
+
+  const handleMenuNavigate = (path) => {
+    setShowMenu(false);
+    navigate(path);
   };
 
   return (
@@ -126,7 +135,45 @@ function Header() {
         />
 
         {isHome && (
-          <img src={menu} alt="menu" className="header-icono" />
+          <div className="header-menu-container">
+
+            <button
+              className="header-menu-boton"
+              onClick={() => setShowMenu(!showMenu)}
+              aria-label="Abrir menú"
+              aria-expanded={showMenu}
+            >
+              <img src={menu} alt="menu" className="header-icono" />
+            </button>
+
+            {showMenu && (
+              <div className="header-menu-dropdown">
+
+                <button
+                  onClick={() => {
+                    setShowMenu(false);
+                    handleUserClick();
+                  }}
+                >
+                  {isLogged ? "Menú" : "Inicio sesión"}
+                </button>
+
+                <button onClick={() => handleMenuNavigate("/hombre")}>
+                  Sección hombres
+                </button>
+
+                <button onClick={() => handleMenuNavigate("/mujer")}>
+                  Sección mujer
+                </button>
+
+                <button onClick={() => handleMenuNavigate("/carrito")}>
+                  Carrito
+                </button>
+
+              </div>
+            )}
+
+          </div>
         )}
 
       </div>
