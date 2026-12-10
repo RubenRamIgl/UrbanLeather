@@ -223,6 +223,9 @@ const resetVistas = () => {
 
       if (showModificarProducto) {
         setProductoEditando(producto);
+
+
+        setShowBuscarProducto(false);
       }
     } catch (error) {
       console.error("Error buscando producto:", error);
