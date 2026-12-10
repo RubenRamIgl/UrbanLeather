@@ -224,7 +224,6 @@ const resetVistas = () => {
       if (showModificarProducto) {
         setProductoEditando(producto);
 
-
         setShowBuscarProducto(false);
       }
     } catch (error) {
