@@ -867,6 +867,8 @@ const resetVistas = () => {
         }
       });
 
+      console.log("FAVORITOS RECIBIDOS:", res.data);
+
       setFavoritos(
         Array.isArray(res.data) ? res.data : []
       );
