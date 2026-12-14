@@ -624,3 +624,44 @@ body.dark-mode .footer-page-content a {
 body.dark-mode .footer-page-content a:hover {
     color: #bbbbbb;
 }
+
+/* PÁGINAS INFORMATIVAS DEL FOOTER */
+body.dark-mode .footer-page {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark-mode .footer-page-content {
+  color: #f1f1f1;
+}
+
+body.dark-mode .footer-page-content h1,
+body.dark-mode .footer-page-content h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .footer-page-content h1 {
+  border-bottom-color: #444;
+}
+
+body.dark-mode .footer-page-content p {
+  color: #cccccc;
+}
+
+body.dark-mode .footer-volver {
+  color: #ffffff;
+}
+
+/* FOOTER PRINCIPAL */
+body.dark-mode .footer {
+  background-color: #1b1b1b;
+  color: #ffffff;
+}
+
+body.dark-mode .footer-columna a {
+  color: #ffffff;
+}
+
+body.dark-mode .footer-columna a:hover {
+  color: #aaaaaa;
+}
