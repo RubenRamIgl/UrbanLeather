@@ -657,43 +657,88 @@ function MenuDatosUsuario() {
         </div>
       )}
 
-      {/* ========================= */}
-      {/* VER MIS FAVORITOS */}
-      {/* ========================= */}
-      {modo === "favoritos" && (
-        <div className="formDireccion favoritos-usuario">
-          <h3 className="compras-titulo">Mis favoritos</h3>
+            {/* ========================= */}
+            {/* VER MIS FAVORITOS */}
+            {/* ========================= */}
+            {modo === "favoritos" && (
+              <div className="formDireccion favoritos-usuario">
 
-          {cargandoFavoritos ? (
-            <p>Cargando favoritos...</p>
-          ) : favoritos.length === 0 ? (
-            <p className="no-compras">
-              No tienes productos favoritos.
-            </p>
-          ) : (
-            <div className="favoritos-grid">
-              {favoritos.map((favorito) => (
-                <div className="favorito-card" key={favorito.id}>
-                  <img
-                    src={favorito.imagenUrl}
-                    alt={favorito.nombre}
-                  />
+                <h3 className="compras-titulo">Mis favoritos</h3>
 
-                  <h4>{favorito.nombre}</h4>
+                {cargandoFavoritos ? (
 
-                  <p>{favorito.descripcion}</p>
+                  <p>Cargando favoritos...</p>
 
-                  <p>
-                    <strong>Precio:</strong> {favorito.precio} €
+                ) : favoritos.length === 0 ? (
+
+                  <p className="no-compras">
+                    No tienes productos favoritos.
                   </p>
 
-                  <p>
-                    <strong>Color:</strong> {favorito.color}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+                ) : (
+
+                  <div className="favoritos-grid">
+
+                    {favoritos.map((favorito) => (
+                      <button
+                        type="button"
+                        className="favorito-card"
+                        key={favorito.productoId}
+                        onClick={() => {
+                          console.log(
+                            "CLICK EN MI FAVORITO:",
+                            favorito.productoId
+                          );
+
+                          navigate(`/producto/${favorito.productoId}`);
+                        }}
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          cursor: "pointer",
+                          pointerEvents: "auto",
+                          position: "relative",
+                          zIndex: 1,
+                          textAlign: "left",
+                          border: "1px solid #e0e0e0",
+                          font: "inherit",
+                          color: "inherit"
+                        }}
+                      >
+
+                        <img
+                          src={favorito.imagenUrl}
+                          alt={favorito.nombre}
+                        />
+
+                        <h4>{favorito.nombre}</h4>
+
+                        <p>{favorito.descripcion}</p>
+
+                        <p>
+                          <strong>Precio:</strong> {favorito.precio} €
+                        </p>
+
+                        <p>
+                          <strong>Color:</strong> {favorito.color}
+                        </p>
+
+                      </button>
+                    ))}
+
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setModo(null)}
+                  className="cerrarSesion"
+                >
+                  Cerrar
+                </button>
+
+              </div>
+            )}
 
           <button
             onClick={() => setModo(null)}
