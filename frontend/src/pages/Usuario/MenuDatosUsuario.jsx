@@ -27,7 +27,9 @@ function MenuDatosUsuario() {
     municipio: ""
   });
 
-  // Estado para compras
+  // =========================
+  // ESTADO PARA COMPRAS
+  // =========================
   const [comprasUsuario, setComprasUsuario] = useState([]);
 
   // =========================
@@ -42,9 +44,10 @@ function MenuDatosUsuario() {
   const [mensaje, setMensaje] = useState(null);
   const [tipoMensaje, setTipoMensaje] = useState(null);
 
-  const mostrarMensaje = (texto, tipo = 'info') => {
+  const mostrarMensaje = (texto, tipo = "info") => {
     setMensaje(texto);
     setTipoMensaje(tipo);
+
     setTimeout(() => {
       setMensaje(null);
       setTipoMensaje(null);
@@ -68,6 +71,7 @@ function MenuDatosUsuario() {
     if (confirmAction) {
       confirmAction();
     }
+
     setShowConfirmModal(false);
     setConfirmAction(null);
   };
@@ -100,7 +104,9 @@ function MenuDatosUsuario() {
       const token = localStorage.getItem("token");
 
       const res = await api.get("/detalleCompra/misDetalles", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       setComprasUsuario(res.data);
@@ -124,6 +130,7 @@ function MenuDatosUsuario() {
 
       if (!token) {
         mostrarMensaje("No estás autenticado. Inicia sesión.", "error");
+        setFavoritos([]);
         return;
       }
 
@@ -144,12 +151,15 @@ function MenuDatosUsuario() {
     }
   };
 
-  // Función para agrupar compras por ID
+  // =========================
+  // AGRUPAR COMPRAS POR ID
+  // =========================
   const agruparComprasPorId = (detalles) => {
     const comprasMap = new Map();
 
     detalles.forEach(detalle => {
       const compraId = detalle.compraId;
+
       if (!comprasMap.has(compraId)) {
         comprasMap.set(compraId, {
           id: compraId,
@@ -159,6 +169,7 @@ function MenuDatosUsuario() {
           detalles: []
         });
       }
+
       comprasMap.get(compraId).detalles.push(detalle);
     });
 
@@ -173,7 +184,9 @@ function MenuDatosUsuario() {
       const token = localStorage.getItem("token");
 
       await api.get("/miDireccion", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       mostrarMensaje("Ya tienes una dirección registrada", "info");
@@ -203,7 +216,9 @@ function MenuDatosUsuario() {
       const token = localStorage.getItem("token");
 
       const res = await api.get("/miPerfil", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       setDatosUsuario({
@@ -228,7 +243,9 @@ function MenuDatosUsuario() {
       const token = localStorage.getItem("token");
 
       const res = await api.get("/miDireccion", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       setDireccion(res.data);
@@ -236,7 +253,10 @@ function MenuDatosUsuario() {
 
     } catch (error) {
       if (error.response?.status === 404) {
-        mostrarMensaje("No tienes ninguna dirección. Debes crear una antes.", "info");
+        mostrarMensaje(
+          "No tienes ninguna dirección. Debes crear una antes.",
+          "info"
+        );
 
         setDireccion({
           calle: "",
@@ -264,15 +284,21 @@ function MenuDatosUsuario() {
 
       if (modo === "add") {
         await api.post("/registerMiDireccion", direccion, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
         });
+
         mostrarMensaje("Dirección creada correctamente", "success");
       }
 
       if (modo === "edit") {
         await api.put("/updateMiDireccion", direccion, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
         });
+
         mostrarMensaje("Dirección actualizada correctamente", "success");
       }
 
@@ -298,18 +324,23 @@ function MenuDatosUsuario() {
       if (datosUsuario.nombre.trim() !== "") {
         datosActualizados.nombre = datosUsuario.nombre;
       }
+
       if (datosUsuario.apellido.trim() !== "") {
         datosActualizados.apellido = datosUsuario.apellido;
       }
+
       if (datosUsuario.email.trim() !== "") {
         datosActualizados.email = datosUsuario.email;
       }
+
       if (datosUsuario.username.trim() !== "") {
         datosActualizados.username = datosUsuario.username;
       }
 
       await api.put("/updateMiPerfil", datosActualizados, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       mostrarMensaje("Datos actualizados correctamente", "success");
@@ -329,7 +360,9 @@ function MenuDatosUsuario() {
       const token = localStorage.getItem("token");
 
       await api.delete("/deleteMiDireccion", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       mostrarMensaje("Dirección eliminada correctamente", "success");
@@ -368,13 +401,18 @@ function MenuDatosUsuario() {
       console.log("Token existe:", token ? "SI" : "NO");
 
       if (!token) {
-        mostrarMensaje("No estás autenticado. Inicia sesión nuevamente.", "error");
+        mostrarMensaje(
+          "No estás autenticado. Inicia sesión nuevamente.",
+          "error"
+        );
         return;
       }
 
       // Obtener el username del usuario actual
       const perfilRes = await api.get("/miPerfil", {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       const username = perfilRes.data.username;
@@ -383,7 +421,7 @@ function MenuDatosUsuario() {
       // Segunda confirmación con el nombre de usuario
       mostrarConfirmacion(
         `¿Estás seguro de eliminar la cuenta de "${username}"?\n\n` +
-        `Todos tus datos serán eliminados permanentemente.`,
+        "Todos tus datos serán eliminados permanentemente.",
         ejecutarEliminacionFinal
       );
 
@@ -395,15 +433,23 @@ function MenuDatosUsuario() {
         console.log("Data:", error.response.data);
 
         if (error.response.status === 500) {
-          mostrarMensaje("Error al eliminar la cuenta. Por favor, intenta más tarde.", "error");
+          mostrarMensaje(
+            "Error al eliminar la cuenta. Por favor, intenta más tarde.",
+            "error"
+          );
         } else if (error.response.status === 404) {
           mostrarMensaje("Usuario no encontrado", "error");
         } else {
-          mostrarMensaje(`Error: ${error.response.data || 'Error desconocido'}`, "error");
+          mostrarMensaje(
+            `Error: ${error.response.data || "Error desconocido"}`,
+            "error"
+          );
         }
+
       } else if (error.request) {
         console.log("No se recibió respuesta del servidor");
         mostrarMensaje("Error de conexión. Verifica tu red.", "error");
+
       } else {
         console.log("Error:", error.message);
         mostrarMensaje(`Error: ${error.message}`, "error");
@@ -421,7 +467,7 @@ function MenuDatosUsuario() {
       const response = await api.delete("/borrarMiCuenta", {
         headers: {
           Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json"
         }
       });
 
@@ -449,15 +495,23 @@ function MenuDatosUsuario() {
         console.log("Data:", error.response.data);
 
         if (error.response.status === 500) {
-          mostrarMensaje("Error al eliminar la cuenta. Por favor, intenta más tarde.", "error");
+          mostrarMensaje(
+            "Error al eliminar la cuenta. Por favor, intenta más tarde.",
+            "error"
+          );
         } else if (error.response.status === 404) {
           mostrarMensaje("Usuario no encontrado", "error");
         } else {
-          mostrarMensaje(`Error: ${error.response.data || 'Error desconocido'}`, "error");
+          mostrarMensaje(
+            `Error: ${error.response.data || "Error desconocido"}`,
+            "error"
+          );
         }
+
       } else if (error.request) {
         console.log("No se recibió respuesta del servidor");
         mostrarMensaje("Error de conexión. Verifica tu red.", "error");
+
       } else {
         console.log("Error:", error.message);
         mostrarMensaje(`Error: ${error.message}`, "error");
@@ -476,34 +530,50 @@ function MenuDatosUsuario() {
     navigate("/login");
   };
 
+  // =========================
+  // RENDERIZADO
+  // =========================
   return (
     <div className="usuarioPage">
 
-      {/* ========================= */}
-      {/* SISTEMA DE NOTIFICACIONES */}
-      {/* ========================= */}
+      {/* =========================
+          SISTEMA DE NOTIFICACIONES
+      ========================= */}
       {mensaje && (
         <div className={`mensaje-notificacion ${tipoMensaje}`}>
           {mensaje}
         </div>
       )}
 
-      {/* ========================= */}
-      {/* MODAL DE CONFIRMACIÓN */}
-      {/* ========================= */}
+      {/* =========================
+          MODAL DE CONFIRMACIÓN
+      ========================= */}
       {showConfirmModal && (
-        <div className="modal-overlay" onClick={() => setShowConfirmModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="modal-overlay"
+          onClick={() => setShowConfirmModal(false)}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h3>Confirmar acción</h3>
-            <p style={{ whiteSpace: 'pre-line' }}>{confirmMessage}</p>
+
+            <p style={{ whiteSpace: "pre-line" }}>
+              {confirmMessage}
+            </p>
+
             <div className="modal-buttons">
               <button
+                type="button"
                 className="modal-btn-cancelar"
                 onClick={() => setShowConfirmModal(false)}
               >
                 Cancelar
               </button>
+
               <button
+                type="button"
                 className="modal-btn-confirmar"
                 onClick={ejecutarConfirmacion}
               >
@@ -516,10 +586,16 @@ function MenuDatosUsuario() {
 
       {/* AVATAR */}
       <div className="usuarioHeaderCenter">
-        <img src={userIcon} alt="User" className="usuarioAvatar" />
+        <img
+          src={userIcon}
+          alt="User"
+          className="usuarioAvatar"
+        />
       </div>
 
-      {/* MENÚ */}
+      {/* =========================
+          MENÚ
+      ========================= */}
       <div className="opciones">
 
         <p onClick={() => navigate("/usuario/datos")}>
@@ -550,202 +626,330 @@ function MenuDatosUsuario() {
           Mis favoritos
         </p>
 
-        {/* ELIMINAR MI USUARIO */}
-        <p onClick={handleEliminarMiUsuario} className="eliminar-cuenta">
+        <p
+          onClick={handleEliminarMiUsuario}
+          className="eliminar-cuenta"
+        >
           Eliminar mi usuario
         </p>
 
-        <p className="logout" onClick={handleLogout}>
+        <p
+          className="logout"
+          onClick={handleLogout}
+        >
           Cerrar sesión
         </p>
 
       </div>
 
-      {/* FORM DIRECCIÓN */}
+      {/* =========================
+          FORMULARIO DIRECCIÓN
+      ========================= */}
       {(modo === "add" || modo === "edit") && (
-        <form onSubmit={handleSubmitDireccion} className="formDireccion">
+        <form
+          onSubmit={handleSubmitDireccion}
+          className="formDireccion"
+        >
 
-          <input name="calle" value={direccion.calle} onChange={handleChangeDireccion} placeholder="Calle" />
-          <input name="numero" value={direccion.numero} onChange={handleChangeDireccion} placeholder="Número" />
-          <input name="cp" value={direccion.cp} onChange={handleChangeDireccion} placeholder="Código postal" />
-          <input name="provincia" value={direccion.provincia} onChange={handleChangeDireccion} placeholder="Provincia" />
-          <input name="municipio" value={direccion.municipio} onChange={handleChangeDireccion} placeholder="Municipio" />
+          <input
+            name="calle"
+            value={direccion.calle}
+            onChange={handleChangeDireccion}
+            placeholder="Calle"
+          />
 
-          <button type="submit" className="cerrarSesion">
-            {modo === "add" ? "Guardar dirección" : "Actualizar dirección"}
+          <input
+            name="numero"
+            value={direccion.numero}
+            onChange={handleChangeDireccion}
+            placeholder="Número"
+          />
+
+          <input
+            name="cp"
+            value={direccion.cp}
+            onChange={handleChangeDireccion}
+            placeholder="Código postal"
+          />
+
+          <input
+            name="provincia"
+            value={direccion.provincia}
+            onChange={handleChangeDireccion}
+            placeholder="Provincia"
+          />
+
+          <input
+            name="municipio"
+            value={direccion.municipio}
+            onChange={handleChangeDireccion}
+            placeholder="Municipio"
+          />
+
+          <button
+            type="submit"
+            className="cerrarSesion"
+          >
+            {modo === "add"
+              ? "Guardar dirección"
+              : "Actualizar dirección"}
           </button>
 
         </form>
       )}
 
-      {/* FORM USUARIO */}
+      {/* =========================
+          FORMULARIO USUARIO
+      ========================= */}
       {modo === "user" && (
-        <form onSubmit={handleSubmitUsuario} className="formDireccion">
+        <form
+          onSubmit={handleSubmitUsuario}
+          className="formDireccion"
+        >
 
-          <input name="nombre" value={datosUsuario.nombre} onChange={handleChangeUsuario} placeholder="Nombre" />
-          <input name="apellido" value={datosUsuario.apellido} onChange={handleChangeUsuario} placeholder="Apellido" />
-          <input name="email" value={datosUsuario.email} onChange={handleChangeUsuario} placeholder="Email" />
-          <input name="username" value={datosUsuario.username} onChange={handleChangeUsuario} placeholder="Username" />
+          <input
+            name="nombre"
+            value={datosUsuario.nombre}
+            onChange={handleChangeUsuario}
+            placeholder="Nombre"
+          />
 
-          <button type="submit" className="cerrarSesion">
+          <input
+            name="apellido"
+            value={datosUsuario.apellido}
+            onChange={handleChangeUsuario}
+            placeholder="Apellido"
+          />
+
+          <input
+            name="email"
+            value={datosUsuario.email}
+            onChange={handleChangeUsuario}
+            placeholder="Email"
+          />
+
+          <input
+            name="username"
+            value={datosUsuario.username}
+            onChange={handleChangeUsuario}
+            placeholder="Username"
+          />
+
+          <button
+            type="submit"
+            className="cerrarSesion"
+          >
             Actualizar datos
           </button>
 
         </form>
       )}
 
-      {/* ========================= */}
-      {/* VER MIS COMPRAS */}
-      {/* ========================= */}
+      {/* =========================
+          VER MIS COMPRAS
+      ========================= */}
       {modo === "compras" && (
         <div className="formDireccion">
-          <h3 className="compras-titulo">Mis compras</h3>
+
+          <h3 className="compras-titulo">
+            Mis compras
+          </h3>
 
           {comprasUsuario.length > 0 ? (
             <div className="compras-container">
+
               {agruparComprasPorId(comprasUsuario).map((compra) => (
-                <div key={compra.id} className="compra-card">
+                <div
+                  key={compra.id}
+                  className="compra-card"
+                >
+
                   <div className="compra-header">
-                    <p><strong>Pedido #:</strong> {compra.id}</p>
-                    <p><strong>Fecha:</strong> {new Date(compra.fecha).toLocaleString()}</p>
+
+                    <p>
+                      <strong>Pedido #:</strong> {compra.id}
+                    </p>
+
+                    <p>
+                      <strong>Fecha:</strong>{" "}
+                      {new Date(compra.fecha).toLocaleString()}
+                    </p>
+
                     <p>
                       <strong>Estado:</strong>
-                      <span className={compra.estado === "PAGADO" ? "estado-pagado" : "estado-pendiente"}>
+
+                      <span
+                        className={
+                          compra.estado === "PAGADO"
+                            ? "estado-pagado"
+                            : "estado-pendiente"
+                        }
+                      >
                         {" "}{compra.estado}
                       </span>
                     </p>
-                    <p><strong>Total:</strong> {compra.total?.toFixed(2) || compra.total} €</p>
+
+                    <p>
+                      <strong>Total:</strong>{" "}
+                      {compra.total?.toFixed(2) || compra.total} €
+                    </p>
+
                   </div>
 
-                  <h4 className="productos-subtitulo">Productos:</h4>
+                  <h4 className="productos-subtitulo">
+                    Productos:
+                  </h4>
 
                   {compra.detalles.map((detalle, idx) => (
-                    <div key={idx} className="producto-item">
-                      <p className="producto-nombre">{detalle.nombreProducto}</p>
-                      <p className="producto-detalles">
-                        Talla: {detalle.talla} | Cantidad: {detalle.cantidad} | Precio: {detalle.precioUnitario?.toFixed(2)} €
+                    <div
+                      key={idx}
+                      className="producto-item"
+                    >
+
+                      <p className="producto-nombre">
+                        {detalle.nombreProducto}
                       </p>
+
+                      <p className="producto-detalles">
+                        Talla: {detalle.talla} | Cantidad: {detalle.cantidad} |
+                        Precio: {detalle.precioUnitario?.toFixed(2)} €
+                      </p>
+
                     </div>
                   ))}
 
                   <hr className="separador" />
+
                 </div>
               ))}
 
               <div className="compras-resumen">
+
                 <p>
                   <strong>Total gastado:</strong>{" "}
-                  {comprasUsuario.reduce((sum, d) => sum + (d.precioUnitario * d.cantidad), 0).toFixed(2)} €
+                  {comprasUsuario
+                    .reduce(
+                      (sum, d) => sum + (d.precioUnitario * d.cantidad),
+                      0
+                    )
+                    .toFixed(2)} €
                 </p>
+
                 <p>
                   <strong>Total de productos:</strong>{" "}
-                  {comprasUsuario.reduce((sum, d) => sum + d.cantidad, 0)} unidades
+                  {comprasUsuario.reduce(
+                    (sum, d) => sum + d.cantidad,
+                    0
+                  )} unidades
                 </p>
+
                 <p>
                   <strong>Número de pedidos:</strong>{" "}
                   {new Set(comprasUsuario.map(d => d.compraId)).size}
                 </p>
+
               </div>
+
             </div>
           ) : (
-            <p className="no-compras">No tienes compras realizadas</p>
+            <p className="no-compras">
+              No tienes compras realizadas
+            </p>
           )}
 
-          <button onClick={() => setModo(null)} className="cerrarSesion">
-            Cerrar
-          </button>
-        </div>
-      )}
-
-            {/* ========================= */}
-            {/* VER MIS FAVORITOS */}
-            {/* ========================= */}
-            {modo === "favoritos" && (
-              <div className="formDireccion favoritos-usuario">
-
-                <h3 className="compras-titulo">Mis favoritos</h3>
-
-                {cargandoFavoritos ? (
-
-                  <p>Cargando favoritos...</p>
-
-                ) : favoritos.length === 0 ? (
-
-                  <p className="no-compras">
-                    No tienes productos favoritos.
-                  </p>
-
-                ) : (
-
-                  <div className="favoritos-grid">
-
-                    {favoritos.map((favorito) => (
-                      <button
-                        type="button"
-                        className="favorito-card"
-                        key={favorito.productoId}
-                        onClick={() => {
-                          console.log(
-                            "CLICK EN MI FAVORITO:",
-                            favorito.productoId
-                          );
-
-                          navigate(`/producto/${favorito.productoId}`);
-                        }}
-                        style={{
-                          display: "block",
-                          width: "100%",
-                          cursor: "pointer",
-                          pointerEvents: "auto",
-                          position: "relative",
-                          zIndex: 1,
-                          textAlign: "left",
-                          border: "1px solid #e0e0e0",
-                          font: "inherit",
-                          color: "inherit"
-                        }}
-                      >
-
-                        <img
-                          src={favorito.imagenUrl}
-                          alt={favorito.nombre}
-                        />
-
-                        <h4>{favorito.nombre}</h4>
-
-                        <p>{favorito.descripcion}</p>
-
-                        <p>
-                          <strong>Precio:</strong> {favorito.precio} €
-                        </p>
-
-                        <p>
-                          <strong>Color:</strong> {favorito.color}
-                        </p>
-
-                      </button>
-                    ))}
-
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setModo(null)}
-                  className="cerrarSesion"
-                >
-                  Cerrar
-                </button>
-
-              </div>
-            )}
-
           <button
+            type="button"
             onClick={() => setModo(null)}
             className="cerrarSesion"
           >
             Cerrar
           </button>
+
+        </div>
+      )}
+
+      {/* =========================
+          VER MIS FAVORITOS
+      ========================= */}
+      {modo === "favoritos" && (
+        <div className="formDireccion favoritos-usuario">
+
+          <h3 className="compras-titulo">
+            Mis favoritos
+          </h3>
+
+          {cargandoFavoritos ? (
+
+            <p>Cargando favoritos...</p>
+
+          ) : favoritos.length === 0 ? (
+
+            <p className="no-compras">
+              No tienes productos favoritos.
+            </p>
+
+          ) : (
+
+            <div className="favoritos-grid">
+
+              {favoritos.map((favorito) => (
+                <button
+                  type="button"
+                  className="favorito-card"
+                  key={favorito.productoId}
+                  onClick={() => {
+                    console.log(
+                      "CLICK EN MI FAVORITO:",
+                      favorito.productoId
+                    );
+
+                    navigate(`/producto/${favorito.productoId}`);
+                  }}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    cursor: "pointer",
+                    pointerEvents: "auto",
+                    position: "relative",
+                    zIndex: 1,
+                    textAlign: "left",
+                    border: "1px solid #e0e0e0",
+                    font: "inherit",
+                    color: "inherit"
+                  }}
+                >
+
+                  <img
+                    src={favorito.imagenUrl}
+                    alt={favorito.nombre}
+                  />
+
+                  <h4>{favorito.nombre}</h4>
+
+                  <p>{favorito.descripcion}</p>
+
+                  <p>
+                    <strong>Precio:</strong> {favorito.precio} €
+                  </p>
+
+                  <p>
+                    <strong>Color:</strong> {favorito.color}
+                  </p>
+
+                </button>
+              ))}
+
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setModo(null)}
+            className="cerrarSesion"
+          >
+            Cerrar
+          </button>
+
         </div>
       )}
 
