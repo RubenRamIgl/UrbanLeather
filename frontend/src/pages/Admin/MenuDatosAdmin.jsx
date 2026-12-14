@@ -109,8 +109,7 @@ function MenuDatosAdmin() {
     }, 4000);
   };
 
-
-const resetVistas = () => {
+  const resetVistas = () => {
 
     // USUARIOS
     setShowBuscarUsuario(false);
@@ -158,9 +157,7 @@ const resetVistas = () => {
     setProductoEncontrado(null);
     setProductoEditando(null);
     setSearchProducto("");
-
-};
-
+  };
 
   // =========================
   // CHANGE PRODUCTO
@@ -223,7 +220,6 @@ const resetVistas = () => {
 
       if (showModificarProducto) {
         setProductoEditando(producto);
-
         setShowBuscarProducto(false);
       }
     } catch (error) {
@@ -2085,6 +2081,7 @@ const resetVistas = () => {
                 </div>
               ))}
 
+            </div>
           )}
 
         </div>
