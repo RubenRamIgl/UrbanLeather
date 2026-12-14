@@ -569,3 +569,58 @@ body.dark-mode a:not(.sort):not(.filter) {
 body.dark-mode a:not(.sort):not(.filter):hover {
     color: #bbbbbb;
 }
+
+/* ============================================ */
+/* PÁGINAS DEL FOOTER EN MODO OSCURO            */
+/* ============================================ */
+
+body.dark-mode .footer-page {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* Botón volver */
+
+body.dark-mode .footer-volver {
+    color: #e0e0e0;
+}
+
+body.dark-mode .footer-volver:hover {
+    color: #bbbbbb;
+    opacity: 0.8;
+}
+
+/* Icono de volver */
+
+body.dark-mode .footer-volver img {
+    filter: brightness(0) invert(1);
+}
+
+/* Contenido principal */
+
+body.dark-mode .footer-page-content h1 {
+    color: #e0e0e0;
+    border-bottom-color: #3a3a3a;
+}
+
+body.dark-mode .footer-page-content h2 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .footer-page-content p {
+    color: #bbbbbb;
+}
+
+/* Textos en negrita */
+
+body.dark-mode .footer-page-content strong {
+    color: #e0e0e0;
+}
+
+body.dark-mode .footer-page-content a {
+    color: #e0e0e0;
+}
+
+body.dark-mode .footer-page-content a:hover {
+    color: #bbbbbb;
+}

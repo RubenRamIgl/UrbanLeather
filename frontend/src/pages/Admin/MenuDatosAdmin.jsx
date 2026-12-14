@@ -2050,8 +2050,20 @@ const resetVistas = () => {
             <div className="favoritos-grid">
 
               {favoritos.map((favorito) => (
-                <div className="favorito-card" key={favorito.id}>
-
+                <div
+                  className="favorito-card"
+                  key={favorito.id}
+                  onClick={() => navigate(`/producto/${favorito.id}`)}
+                  role="button"
+                  tabIndex={0}
+                  style={{ cursor: "pointer" }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      navigate(`/producto/${favorito.id}`);
+                    }
+                  }}
+                >
                   <img
                     src={favorito.imagenUrl}
                     alt={favorito.nombre}
@@ -2068,11 +2080,8 @@ const resetVistas = () => {
                   <p>
                     <strong>Color:</strong> {favorito.color}
                   </p>
-
                 </div>
               ))}
-
-            </div>
 
           )}
 
