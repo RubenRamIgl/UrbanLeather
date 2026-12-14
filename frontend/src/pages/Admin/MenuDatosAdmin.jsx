@@ -1995,97 +1995,110 @@ function MenuDatosAdmin() {
         </div>
       )}
 
-      {/* ========================= */}
-      {/* VER FAVORITOS ADMIN */}
-      {/* ========================= */}
-      {showFavoritos && (
-        <div className="form-card favoritos-admin">
+            {/* ========================= */}
+            {/* VER FAVORITOS ADMIN */}
+            {/* ========================= */}
+            {showFavoritos && (
+              <div className="form-card favoritos-admin">
 
-          <h3>Consultar favoritos de un usuario</h3>
+                <h3>Consultar favoritos de un usuario</h3>
 
-          <div className="formDireccion">
+                <div className="formDireccion">
 
-            <div className="input-group">
+                  <div className="input-group">
 
-              <label>USERNAME DEL USUARIO</label>
+                    <label>USERNAME DEL USUARIO</label>
 
-              <input
-                type="text"
-                placeholder="Introduce el username"
-                value={searchUsernameFavoritos}
-                onChange={(e) => {
-                  setSearchUsernameFavoritos(e.target.value);
-                  setFavoritos([]);
-                }}
-              />
+                    <input
+                      type="text"
+                      placeholder="Introduce el username"
+                      value={searchUsernameFavoritos}
+                      onChange={(e) => {
+                        setSearchUsernameFavoritos(e.target.value);
+                        setFavoritos([]);
+                      }}
+                    />
 
-            </div>
+                  </div>
 
-            <button
-              type="button"
-              onClick={handleVerFavoritos}
-              disabled={cargandoFavoritos}
-            >
-              {cargandoFavoritos
-                ? "Buscando favoritos..."
-                : "Consultar favoritos"}
-            </button>
+                  <button
+                    type="button"
+                    onClick={handleVerFavoritos}
+                    disabled={cargandoFavoritos}
+                  >
+                    {cargandoFavoritos
+                      ? "Buscando favoritos..."
+                      : "Consultar favoritos"}
+                  </button>
 
-          </div>
-
-          {cargandoFavoritos ? (
-
-            <p>Cargando favoritos...</p>
-
-          ) : favoritos.length === 0 ? (
-
-            <p>
-              Introduce un username para consultar sus productos favoritos.
-            </p>
-
-          ) : (
-
-            <div className="favoritos-grid">
-
-              {favoritos.map((favorito) => (
-                <div
-                  className="favorito-card"
-                  key={favorito.id}
-                  onClick={() => navigate(`/producto/${favorito.id}`)}
-                  role="button"
-                  tabIndex={0}
-                  style={{ cursor: "pointer" }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      navigate(`/producto/${favorito.id}`);
-                    }
-                  }}
-                >
-                  <img
-                    src={favorito.imagenUrl}
-                    alt={favorito.nombre}
-                  />
-
-                  <h4>{favorito.nombre}</h4>
-
-                  <p>{favorito.descripcion}</p>
-
-                  <p>
-                    <strong>Precio:</strong> {favorito.precio} €
-                  </p>
-
-                  <p>
-                    <strong>Color:</strong> {favorito.color}
-                  </p>
                 </div>
-              ))}
 
-            </div>
-          )}
+                {cargandoFavoritos ? (
 
-        </div>
-      )}
+                  <p>Cargando favoritos...</p>
+
+                ) : favoritos.length === 0 ? (
+
+                  <p>
+                    Introduce un username para consultar sus productos favoritos.
+                  </p>
+
+                ) : (
+
+                  <div className="favoritos-grid">
+
+                    {favoritos.map((favorito) => (
+                      <button
+                        type="button"
+                        className="favorito-card"
+                        key={favorito.productoId}
+                        onClick={() => {
+                          console.log(
+                            "CLICK EN FAVORITO:",
+                            favorito.productoId
+                          );
+
+                          navigate(`/producto/${favorito.productoId}`);
+                        }}
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          cursor: "pointer",
+                          pointerEvents: "auto",
+                          position: "relative",
+                          zIndex: 1,
+                          textAlign: "left",
+                          border: "1px solid #e0e0e0",
+                          font: "inherit",
+                          color: "inherit"
+                        }}
+                      >
+
+                        <img
+                          src={favorito.imagenUrl}
+                          alt={favorito.nombre}
+                        />
+
+                        <h4>{favorito.nombre}</h4>
+
+                        <p>{favorito.descripcion}</p>
+
+                        <p>
+                          <strong>Precio:</strong> {favorito.precio} €
+                        </p>
+
+                        <p>
+                          <strong>Color:</strong> {favorito.color}
+                        </p>
+
+                      </button>
+                    ))}
+
+                  </div>
+                )}
+
+              </div>
+            )}
 
     </div>
   );
