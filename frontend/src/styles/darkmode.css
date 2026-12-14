@@ -1,3 +1,4 @@
+
 /* ============================================ */
 /* MODO OSCURO - TONOS SUAVES                  */
 /* ============================================ */
@@ -246,6 +247,7 @@ body.dark-mode .usuarioAvatar {
 }
 
 /* Formularios usuario */
+
 body.dark-mode .formDireccion input {
     background-color: #2a2a2a;
     color: #e0e0e0;
@@ -261,6 +263,7 @@ body.dark-mode .formDireccion input:focus {
 }
 
 /* Compras usuario */
+
 body.dark-mode .compras-titulo {
     color: #e0e0e0;
 }
@@ -531,6 +534,7 @@ body.dark-mode .volverAdmin {
 /* ============================================ */
 
 /* Texto "Hombre" y "Mujer" en la página Home */
+
 body.dark-mode .generos a {
     color: #e0e0e0 !important;
 }
@@ -541,7 +545,8 @@ body.dark-mode .generos a:hover {
     color: #e0e0e0 !important;
 }
 
-/* Flecha de volver atrás (arrow) en Header y otras páginas */
+/* Flecha de volver atrás */
+
 body.dark-mode .header-icono[src*="arrow-left"],
 body.dark-mode img[alt="back"],
 body.dark-mode .volver img,
@@ -551,17 +556,20 @@ body.dark-mode .header-icono.arrow-icon {
 }
 
 /* Botón volver en páginas de login/registro */
+
 body.dark-mode .volver,
 body.dark-mode .volverAdmin {
     color: #e0e0e0 !important;
 }
 
 /* Cualquier otro texto que pueda estar en negro */
+
 body.dark-mode .generos p {
     color: #e0e0e0 !important;
 }
 
-/* Links en general que puedan estar en negro */
+/* Links en general */
+
 body.dark-mode a:not(.sort):not(.filter) {
     color: #e0e0e0;
 }
@@ -571,50 +579,35 @@ body.dark-mode a:not(.sort):not(.filter):hover {
 }
 
 /* ============================================ */
-/* PÁGINAS DEL FOOTER EN MODO OSCURO            */
+/* PÁGINAS INFORMATIVAS DEL FOOTER              */
 /* ============================================ */
 
 body.dark-mode .footer-page {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .footer-page-content {
     background-color: #121212;
     color: #e0e0e0;
 }
 
-/* Botón volver */
-
-body.dark-mode .footer-volver {
-    color: #e0e0e0;
+body.dark-mode .footer-page-content h1,
+body.dark-mode .footer-page-content h2 {
+    color: #ffffff !important;
 }
-
-body.dark-mode .footer-volver:hover {
-    color: #bbbbbb;
-    opacity: 0.8;
-}
-
-/* Icono de volver */
-
-body.dark-mode .footer-volver img {
-    filter: brightness(0) invert(1);
-}
-
-/* Contenido principal */
 
 body.dark-mode .footer-page-content h1 {
-    color: #e0e0e0;
-    border-bottom-color: #3a3a3a;
-}
-
-body.dark-mode .footer-page-content h2 {
-    color: #e0e0e0;
+    border-bottom-color: #444444;
 }
 
 body.dark-mode .footer-page-content p {
-    color: #bbbbbb;
+    color: #cccccc !important;
 }
 
-/* Textos en negrita */
-
 body.dark-mode .footer-page-content strong {
-    color: #e0e0e0;
+    color: #ffffff;
 }
 
 body.dark-mode .footer-page-content a {
@@ -625,43 +618,28 @@ body.dark-mode .footer-page-content a:hover {
     color: #bbbbbb;
 }
 
-/* PÁGINAS INFORMATIVAS DEL FOOTER */
-body.dark-mode .footer-page {
-  background-color: #121212;
-  color: #f1f1f1;
-}
-
-body.dark-mode .footer-page-content {
-  color: #f1f1f1;
-}
-
-body.dark-mode .footer-page-content h1,
-body.dark-mode .footer-page-content h2 {
-  color: #ffffff;
-}
-
-body.dark-mode .footer-page-content h1 {
-  border-bottom-color: #444;
-}
-
-body.dark-mode .footer-page-content p {
-  color: #cccccc;
-}
-
+body.dark-mode .footer-page-header,
 body.dark-mode .footer-volver {
-  color: #ffffff;
+    color: #ffffff;
 }
 
-/* FOOTER PRINCIPAL */
-body.dark-mode .footer {
-  background-color: #1b1b1b;
-  color: #ffffff;
+body.dark-mode .footer-volver:hover {
+    color: #bbbbbb;
+    opacity: 0.8;
 }
+
+body.dark-mode .footer-volver img {
+    filter: brightness(0) invert(1);
+}
+
+/* ============================================ */
+/* FOOTER PRINCIPAL - ENLACES                   */
+/* ============================================ */
 
 body.dark-mode .footer-columna a {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 body.dark-mode .footer-columna a:hover {
-  color: #aaaaaa;
+    color: #aaaaaa;
 }
